@@ -1,4 +1,4 @@
-# open-kimi-ppt
+# bcilab-ppt-skill
 
 给 Codex 等 AI 编程助手使用的演示文稿技能。可以新建演示文稿、按参考素材复刻版式，也可以将现有 PPTX 转成 PPTD 后修改。默认交付可编辑的完整 PPTD 项目目录和导出的 `.pptx`。导出默认加淡入淡出的页面切换。
 
@@ -6,7 +6,7 @@
 
 在本机的 Codex 会话里粘贴下面这句话。安装需要 Node.js 18+、npm 和 Python 3。首次下载仓库和安装依赖需要网络。
 
-> 请把 https://github.com/chameleonn4/open-kimi-ppt/tree/main/skills/open-kimi-ppt 安装为本机 Codex 的用户级技能。如果已安装，就检查现有版本并保留文件。安装后在技能目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，用 `tests/fixtures/minimal/minimal.pptd` 导出一份测试 PPTX 到临时目录，并告诉我安装路径和验证结果。
+> 请把 https://github.com/chameleonn4/bcilab-ppt-skill/tree/main/skills/open-kimi-ppt 安装为本机 Codex 的用户级技能。如果已安装，就检查现有版本并保留文件。安装后在技能目录执行 `npm ci --ignore-scripts --no-audit --no-fund`，用 `tests/fixtures/minimal/minimal.pptd` 导出一份测试 PPTX 到临时目录，并告诉我安装路径和验证结果。
 
 安装完成后，新开一个 Codex 会话，输入 `$open-kimi-ppt` 来选用技能。例如：
 
@@ -19,13 +19,13 @@
 下面是 Windows PowerShell 示例。`CODEX_HOME` 未设置时，使用 `~/.codex`。`git clone` 会在当前目录创建检出目录。若目标技能目录已存在，请检查其中的版本和本地改动。
 
 ```powershell
-git clone https://github.com/chameleonn4/open-kimi-ppt.git
+git clone https://github.com/chameleonn4/bcilab-ppt-skill.git
 $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
 $skillsDir = Join-Path $codexDir 'skills'
 $skillDir = Join-Path $skillsDir 'open-kimi-ppt'
 if (Test-Path -LiteralPath $skillDir) { throw "Skill already exists at $skillDir" }
 New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
-Copy-Item -LiteralPath '.\open-kimi-ppt\skills\open-kimi-ppt' -Destination $skillDir -Recurse
+Copy-Item -LiteralPath '.\bcilab-ppt-skill\skills\open-kimi-ppt' -Destination $skillDir -Recurse
 npm --prefix "$skillDir" ci --ignore-scripts --no-audit --no-fund
 ```
 
